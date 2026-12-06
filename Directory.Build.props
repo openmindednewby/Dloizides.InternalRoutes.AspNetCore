@@ -19,9 +19,9 @@
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <Description>ASP.NET Core middleware that answers 404 to /internal paths reached through a configured public host (Host or X-Forwarded-Host), so in-cluster callers keep the route while the internet does not. Resists case, percent-encoding, dot-segment, backslash and trailing-dot spellings; one UseInternalRoutesBlock(configuration) line, hosts from the InternalRoutes:BlockedHosts section.</Description>
 
-    <Version>1.0.0</Version>
-    <AssemblyVersion>1.0.0.0</AssemblyVersion>
-    <FileVersion>1.0.0.0</FileVersion>
+    <Version>1.0.1</Version>
+    <AssemblyVersion>1.0.1.0</AssemblyVersion>
+    <FileVersion>1.0.1.0</FileVersion>
   </PropertyGroup>
 
   <ItemGroup>
