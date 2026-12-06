@@ -1,0 +1,64 @@
+# Encodes the style this package is ALREADY written in, so `dotnet format` agrees with the
+# source instead of contradicting it.
+#
+# Why this file exists: there was no .editorconfig anywhere under NuGetPackages/, so
+# `dotnet format --verify-no-changes` fell back to its built-in defaults (4-space indent) and
+# reported 40 of 49 files as violations — including files nobody had touched in months. A lint
+# gate that is permanently red tells you nothing, and the Tilt `*-lint` resource runs exactly
+# that command. The fix is to declare the real convention, not to reformat the package into a
+# style it never used.
+
+root = true
+
+[*]
+charset = utf-8
+# LF, matching the 41-of-49 majority already on disk. Declaring CRLF here would make the lint
+# gate demand a whole-package rewrite for no benefit.
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{cs,csx}]
+indent_style = space
+indent_size = 2
+tab_width = 2
+
+# Namespaces are file-scoped throughout this package.
+csharp_style_namespace_declarations = file_scoped:suggestion
+
+# Braces on their own line (Allman) — the style every existing file uses.
+csharp_new_line_before_open_brace = all
+csharp_new_line_before_else = true
+csharp_new_line_before_catch = true
+csharp_new_line_before_finally = true
+csharp_new_line_before_members_in_object_initializers = true
+csharp_new_line_before_members_in_anonymous_types = true
+csharp_new_line_between_query_expression_clauses = true
+
+csharp_indent_case_contents = true
+csharp_indent_switch_labels = true
+csharp_indent_labels = one_less_than_current
+csharp_indent_block_contents = true
+csharp_indent_braces = false
+csharp_indent_case_contents_when_block = false
+
+csharp_space_after_cast = false
+csharp_space_after_keywords_in_control_flow_statements = true
+csharp_space_between_method_declaration_parameter_list_parentheses = false
+csharp_space_between_method_call_parameter_list_parentheses = false
+csharp_space_before_colon_in_inheritance_clause = true
+csharp_space_after_colon_in_inheritance_clause = true
+csharp_space_around_binary_operators = before_and_after
+
+csharp_preserve_single_line_statements = true
+csharp_preserve_single_line_blocks = true
+
+[*.{json,yml,yaml,csproj,props,targets,slnx}]
+indent_style = space
+indent_size = 2
+
+# Build output. MSBuild emits AssemblyInfo/GlobalUsings here with CRLF regardless of this file,
+# so linting them means a gate that fails on files no human wrote and no commit contains.
+[{obj,bin}/**]
+generated_code = true
+

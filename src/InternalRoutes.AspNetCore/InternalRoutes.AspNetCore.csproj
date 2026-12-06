@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>Dloizides.InternalRoutes.AspNetCore</PackageId>
+    <RootNamespace>InternalRoutes.AspNetCore</RootNamespace>
+    <AssemblyName>InternalRoutes.AspNetCore</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+</Project>

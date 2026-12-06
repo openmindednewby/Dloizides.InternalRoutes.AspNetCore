@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/InternalRoutes.AspNetCore/InternalRoutes.AspNetCore.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/InternalRoutes.AspNetCore.Tests/InternalRoutes.AspNetCore.Tests.csproj" />
+  </Folder>
+</Solution>
