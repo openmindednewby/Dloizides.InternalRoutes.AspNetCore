@@ -28,7 +28,7 @@
     <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="\" Condition="Exists('$(MSBuildThisFileDirectory)README.md')" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Dloizides.Analyzers" Version="0.10.1" PrivateAssets="all" />
+    <PackageReference Include="Dloizides.Analyzers" Version="0.25.1" PrivateAssets="all" />
   </ItemGroup>
   <PropertyGroup Label="RULES-ANALYZER-1 baselines">
     <RulesAnalyzerBaselineRoot>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '.'))</RulesAnalyzerBaselineRoot>
